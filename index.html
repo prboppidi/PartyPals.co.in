@@ -309,6 +309,28 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
   .step .n{right:auto;left:-10px;top:-18px}
 }
 .footrow a{color:inherit}
+
+/* sign-up forms */
+.ppdlg{border:var(--edge);box-shadow:var(--drop);padding:0;width:min(560px,94vw);max-height:92vh;background:var(--paper);color:var(--ink)}
+.ppdlg::backdrop{background:rgba(18,19,26,.6)}
+.ppdlg form{padding:clamp(22px,4vw,34px);display:grid;gap:14px}
+.ppdlg h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
+.ppdlg .sub{margin:-4px 0 4px;color:#3a3e4d;font-size:.95rem}
+.ppdlg label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+.ppdlg label small{font-weight:400;color:#5a5e6e}
+.ppdlg input,.ppdlg select,.ppdlg textarea{font:500 1rem var(--body);padding:11px 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+.ppdlg input:focus,.ppdlg select:focus,.ppdlg textarea:focus{outline:3px solid var(--teal);outline-offset:1px}
+.ppdlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.ppdlg .consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.85rem}
+.ppdlg .consent input{width:20px;height:20px;flex:none;margin-top:2px}
+.ppdlg .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.ppdlg button.btn{cursor:pointer}
+.ppdlg .close{position:absolute;top:10px;right:12px;background:none;border:0;font:400 1.8rem var(--display);cursor:pointer;color:var(--ink);line-height:1}
+.ppdlg .msg{font-weight:600;padding:10px 12px;border:3px solid var(--ink)}
+.ppdlg .msg.ok{background:var(--pop)}
+.ppdlg .msg.err{background:var(--blush)}
+.ppdlg .hp{position:absolute;left:-9999px}
+@media (max-width:520px){.ppdlg .row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -333,7 +355,7 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
       <a href="#how">How it works</a>
       <a href="#after">After the party</a>
     </nav>
-    <a class="navcta" href="#get">Join early</a>
+    <a class="navcta" data-form="early" href="#get">Join early</a>
   </div>
   <div class="progress" id="progress"></div>
 </header>
@@ -349,8 +371,8 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
       <h1>Throwing a party shouldn't feel like a <em>full-time job</em>.</h1>
       <p class="lede">Invites, guest list, budget, vendors, and the photos afterwards — PartyPals holds the whole plan in <span class="hl">one app</span>, so you get to actually show up to your own party.</p>
       <div class="ctarow">
-        <a class="btn" href="mailto:info@partypals.co.in?subject=PartyPals%20early%20access%20(Hyderabad)">Join the early list</a>
-        <a class="btn alt" href="mailto:info@partypals.co.in?subject=Vendor%20sign-up%20(Hyderabad)">I'm a vendor</a>
+        <a class="btn" data-form="early" href="mailto:info@partypals.co.in?subject=PartyPals%20early%20access%20(Hyderabad)">Join the early list</a>
+        <a class="btn alt" data-form="vendor" href="mailto:info@partypals.co.in?subject=Vendor%20sign-up%20(Hyderabad)">I'm a vendor</a>
       </div>
       <p class="fineprint">Launching first in Hyderabad · Free to start · 10+ vendor categories</p>
     </div>
@@ -586,8 +608,8 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
         <h2>Now the hardest part is the guest list.</h2>
         <p class="lede">Plan the next one in PartyPals — invitations, budget, guests and vendors, all in one app.</p>
         <div class="ctarow">
-          <a class="btn" href="mailto:info@partypals.co.in?subject=PartyPals%20early%20access%20(Hyderabad)">Join the early list</a>
-          <a class="btn alt" href="mailto:info@partypals.co.in?subject=Vendor%20sign-up%20(Hyderabad)">List your business</a>
+          <a class="btn" data-form="early" href="mailto:info@partypals.co.in?subject=PartyPals%20early%20access%20(Hyderabad)">Join the early list</a>
+          <a class="btn alt" data-form="vendor" href="mailto:info@partypals.co.in?subject=Vendor%20sign-up%20(Hyderabad)">List your business</a>
         </div>
         <p class="fineprint" style="margin:6px 0 0">Launching first in Hyderabad. Free to start: no card needed to plan your first party. Questions? <a href="mailto:info@partypals.co.in">info@partypals.co.in</a></p>
       </div>
@@ -596,6 +618,57 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
 </section>
 
 </main>
+
+<dialog class="ppdlg" id="dlg-early" aria-labelledby="dlg-early-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <form data-kind="early" novalidate>
+    <h2 id="dlg-early-h">Join the early list</h2>
+    <p class="sub">Be first to plan with PartyPals when we launch in Hyderabad.</p>
+    <input type="hidden" name="_subject" value="Early list sign-up: PartyPals website">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input name="Name" required autocomplete="name" maxlength="80"></label>
+    <div class="row2">
+      <label>Mobile number<input name="Mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" maxlength="16"></label>
+      <label><span>Email <small>(optional)</small></span><input name="Email" type="email" autocomplete="email" maxlength="120"></label>
+    </div>
+    <div class="row2">
+      <label>Area in Hyderabad<input name="Area" autocomplete="address-level3" placeholder="e.g. Gachibowli" maxlength="60"></label>
+      <label>What are you planning?<select name="Planning"><option value="">Choose…</option><option>Birthday</option><option>Anniversary</option><option>Housewarming</option><option>Family gathering</option><option>Baby shower</option><option>Private dinner</option><option>Wedding function</option><option>Festival get-together</option><option>Friends' party</option><option>Office / corporate event</option><option>Other</option></select></label>
+    </div>
+    <label><span>Roughly when? <small>(optional)</small></span><input name="When" type="month"></label>
+    <label class="consent"><input type="checkbox" name="Consent" value="Yes" required><span>PartyPals may contact me about the launch. My details are used only for this, as described in the <a href="privacy.html">privacy policy</a>.</span></label>
+    <div class="msg" role="status" hidden></div>
+    <div class="actions"><button class="btn" type="submit">Join the list</button><span class="fineprint">Or email <a href="mailto:info@partypals.co.in">info@partypals.co.in</a></span></div>
+  </form>
+</dialog>
+
+<dialog class="ppdlg" id="dlg-vendor" aria-labelledby="dlg-vendor-h">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <form data-kind="vendor" novalidate>
+    <h2 id="dlg-vendor-h">List your business</h2>
+    <p class="sub">Hyderabad vendors: tell us about you and our team will help you get set up.</p>
+    <input type="hidden" name="_subject" value="Vendor sign-up: PartyPals website">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row2">
+      <label>Business name<input name="Business name" required autocomplete="organization" maxlength="100"></label>
+      <label>Contact person<input name="Contact person" required autocomplete="name" maxlength="80"></label>
+    </div>
+    <div class="row2">
+      <label>Mobile number<input name="Mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" maxlength="16"></label>
+      <label><span>Email <small>(optional)</small></span><input name="Email" type="email" autocomplete="email" maxlength="120"></label>
+    </div>
+    <div class="row2">
+      <label>Category<select name="Category" required><option value="">Choose…</option><option>Catering agency</option><option>Chef / cook</option><option>Photographer</option><option>Decorator</option><option>Beautician / makeup</option><option>DJ / entertainer</option><option>Event artist</option><option>Logistics</option><option>Equipment rental</option><option>Venue</option><option>Other event service</option></select></label>
+      <label>Area served<input name="Area" placeholder="e.g. Kukatpally, all Hyderabad" maxlength="80"></label>
+    </div>
+    <label><span>Instagram or website <small>(optional)</small></span><input name="Link" placeholder="instagram.com/yourbusiness" maxlength="200"></label>
+    <label><span>Anything else? <small>(optional)</small></span><textarea name="Message" rows="3" maxlength="1000" placeholder="Services, typical price range, events per month…"></textarea></label>
+    <label class="consent"><input type="checkbox" name="Consent" value="Yes" required><span>PartyPals may contact me about listing my business. See the <a href="privacy.html">privacy policy</a>.</span></label>
+    <div class="msg" role="status" hidden></div>
+    <div class="actions"><button class="btn" type="submit">Send details</button><span class="fineprint">Or email <a href="mailto:info@partypals.co.in">info@partypals.co.in</a></span></div>
+  </form>
+</dialog>
+
 
 <footer>
   <div class="wrap footrow">
@@ -655,6 +728,54 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
     });
   },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   [].forEach.call(els,function(el,i){el.dataset.d=(i%3)*100;io.observe(el)});
+})();
+</script>
+
+<script>
+/* Sign-up forms: delivered by email to info@partypals.co.in via FormSubmit (formsubmit.co). */
+(function(){
+  var ENDPOINT='https://formsubmit.co/ajax/info@partypals.co.in';
+  var dlgs={early:document.getElementById('dlg-early'),vendor:document.getElementById('dlg-vendor')};
+  if(!dlgs.early||typeof dlgs.early.showModal!=='function')return; // old browsers keep the mailto link
+  document.querySelectorAll('[data-form]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var d=dlgs[a.getAttribute('data-form')];if(!d)return;
+      e.preventDefault();d.showModal();var f=d.querySelector('input:not([type=hidden]):not(.hp)');if(f)f.focus();
+    });
+  });
+  Object.keys(dlgs).forEach(function(k){
+    var d=dlgs[k];
+    d.querySelector('[data-close]').addEventListener('click',function(){d.close()});
+    d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  });
+  function normMobile(v){
+    var x=v.replace(/[\s\-()]/g,'');
+    if(x.indexOf('+91')===0)x=x.slice(3);else if(x.length===12&&x.indexOf('91')===0)x=x.slice(2);else if(x.length===11&&x.charAt(0)==='0')x=x.slice(1);
+    return /^[6-9]\d{9}$/.test(x)?'+91 '+x.slice(0,5)+' '+x.slice(5):null;
+  }
+  document.querySelectorAll('.ppdlg form').forEach(function(form){
+    var msg=form.querySelector('.msg'),btn=form.querySelector('button[type=submit]'),label=btn.textContent;
+    function show(t,ok){msg.hidden=false;msg.className='msg '+(ok?'ok':'err');msg.textContent=t}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();msg.hidden=true;
+      var mob=form.querySelector('[name=Mobile]');var m=normMobile(mob.value);
+      mob.setCustomValidity(m?'':'Enter a 10-digit Indian mobile number');
+      if(!form.reportValidity())return;
+      var data={};new FormData(form).forEach(function(v,k){data[k]=String(v).trim()});
+      if(data._honey)return; // bot
+      data.Mobile=m;data._template='table';data._captcha='false';
+      data['Signed up from']=location.href;data['Submitted at (IST)']=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+      btn.disabled=true;btn.textContent='Sending…';
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');})})
+        .then(function(){
+          form.reset();
+          show(form.getAttribute('data-kind')==='vendor'?'Thank you! Our team will call you within 2 working days.':"You're on the list! We'll be in touch before launch.",true);
+        })
+        .catch(function(){show('Sorry, that did not send. Please try again, or email info@partypals.co.in.',false)})
+        .then(function(){btn.disabled=false;btn.textContent=label});
+    });
+  });
 })();
 </script>
 </body>
