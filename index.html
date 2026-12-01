@@ -767,12 +767,19 @@ footer{background:var(--ink);color:#9aa1b1;padding:42px 0;font-size:.88rem;borde
       data['Signed up from']=location.href;data['Submitted at (IST)']=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
       btn.disabled=true;btn.textContent='Sending…';
       fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true'){var er=new Error(j.message||'failed');er.activation=/activat/i.test(j.message||'');throw er}})})
         .then(function(){
           form.reset();
           show(form.getAttribute('data-kind')==='vendor'?'Thank you! Our team will call you within 2 working days.':"You're on the list! We'll be in touch before launch.",true);
         })
-        .catch(function(){show('Sorry, that did not send. Please try again, or email info@partypals.co.in.',false)})
+        .catch(function(err){
+          // Never lose a lead: offer a ready-to-send email with everything they typed.
+          var lines=Object.keys(data).filter(function(k){return k.charAt(0)!=='_'&&data[k]}).map(function(k){return k+': '+data[k]});
+          var href='mailto:info@partypals.co.in?subject='+encodeURIComponent(data._subject||'PartyPals sign-up')+'&body='+encodeURIComponent(lines.join('\n'));
+          show(err&&err.activation?'Our sign-up form is being switched on. Please send your details by email for now:':'Sorry, that did not send. You can send the same details by email instead:',false);
+          var a=document.createElement('a');a.href=href;a.textContent='Email my details to PartyPals';a.className='btn alt';a.style.marginTop='10px';a.style.display='inline-block';
+          msg.appendChild(document.createElement('br'));msg.appendChild(a);
+        })
         .then(function(){btn.disabled=false;btn.textContent=label});
     });
   });
